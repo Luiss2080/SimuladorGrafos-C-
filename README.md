@@ -24,7 +24,21 @@ GrafoVisual es una app de escritorio (solo Windows) que dibuja un grafo no dirig
 
 ## 🎬 Vista rápida
 
-No se incluyen capturas: la interfaz calcula su diseño para la ventana maximizada y dibuja los nodos con formas personalizadas, y al renderizarla sin escritorio interactivo (`Control.DrawToBitmap`) el resultado salía deformado y recortado. Para no mostrar imágenes engañosas, este es el flujo real de uso:
+Capturas del simulador en marcha.
+
+<p align="center">
+  <img src="docs/screenshots/inicio.jpg" width="850" alt="Árbol inicial de 20 nodos" /><br/>
+  <sub>Árbol inicial de 20 nodos</sub>
+</p>
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/bfs.jpg" width="420" alt="Recorrido BFS" /><br/><sub>Recorrido BFS</sub></td>
+    <td align="center"><img src="docs/screenshots/dfs.jpg" width="420" alt="Recorrido DFS" /><br/><sub>Recorrido DFS</sub></td>
+  </tr>
+</table>
+
+Así se usa:
 
 ```text
 1. Abrir la app            -> ventana maximizada, árbol de 20 nodos (0 arriba, 15-19 abajo)
@@ -75,7 +89,7 @@ dotnet build SimuladorGrafos.sln
 ./SimuladorGrafos/bin/Debug/SimuladorGrafos.exe
 ```
 
-También puedes abrir `SimuladorGrafos.sln` en Visual Studio y pulsar F5. Verificado: `dotnet build`/`dotnet test` funcionan; la ejecución interactiva de la ventana no se probó en esta revisión.
+También puedes abrir `SimuladorGrafos.sln` en Visual Studio y pulsar F5. Verificado: `dotnet build`/`dotnet test` funcionan, y los recorridos BFS y DFS se ejecutaron en la ventana.
 
 <details>
 <summary>Estructura de carpetas</summary>
@@ -103,7 +117,7 @@ dotnet test SimuladorGrafos.Tests/SimuladorGrafos.Tests.csproj
 - No hay Dijkstra, pesos en aristas, detección de ciclos ni análisis de conectividad.
 - La animación usa `Thread.Sleep` y `Application.DoEvents`, así que la ventana no responde mientras corre un recorrido.
 - El diseño está pensado para pantalla maximizada; no hay diseño adaptable.
-- Sin capturas de pantalla ni paquete distribuible (hay que compilar).
+- Sin paquete distribuible (hay que compilar).
 
 ## 📄 Licencia
 
